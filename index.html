@@ -153,18 +153,15 @@
     .highlight p { margin-top: 4px; font-size: 14px; color: var(--muted); }
 
     /* skills */
-    .skill-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
-    .tool-list.tool-list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .skill-card { position: relative; padding: 28px; overflow: hidden; transition: transform .25s var(--ease), border-color .25s var(--ease); }
     .skill-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); }
     .skill-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 55%, var(--border)); }
     .skill-card .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--c); }
     .skill-card h3 { margin-top: 18px; font-size: 20px; font-weight: 700; }
     .skill-card > p { margin-top: 8px; font-size: 15px; color: var(--muted); }
-    .tool-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 2px; }
-    .tool-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 15px; }
-    .tool-list b { font-weight: 600; }
-    .tool-list small { font-size: 13px; color: var(--muted); text-align: right; }
+    .tool-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+    .tool-list li { padding: 10px 0; border-top: 1px solid var(--border); font-size: 15px; font-weight: 600; }
     .foundations { margin-top: 20px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
     .foundations h3 { font-size: 16px; font-weight: 700; }
     .foundations ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -257,7 +254,8 @@
       .section { padding: 72px 0; }
     }
     @media (max-width: 600px) {
-      .project-grid, .highlights, .tool-list.tool-list--2 { grid-template-columns: minmax(0, 1fr); }
+      .project-grid, .highlights { grid-template-columns: minmax(0, 1fr); }
+      .tool-list { column-gap: 20px; }
       .float--1 { left: -2%; } .float--2 { right: -2%; } .float--3 { display: none; }
       .facts { gap: 20px; }
     }
@@ -365,7 +363,7 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <h2 id="skills-title">Skills &amp; <span class="grad">tools</span></h2>
-          <p>Each tool is tagged with the project where I used it.</p>
+          <p>The tools I work with, grouped by the kind of work.</p>
         </div>
         <div class="skill-grid" id="skill-grid"></div>
         <div class="card foundations" data-reveal>
@@ -508,9 +506,9 @@
     const SKILLS = [
       { key: 'ai', blurb: 'From LLM agents to trained vision and recommender models, built to hold up in production.', items: [
         ['LangGraph', 'Research Assistant'], ['LangChain', 'Pharmasight · Assistant'], ['Hugging Face', 'Pharmasight'], ['RAG', 'Pharmasight'], ['Weaviate · Chroma', 'Wibotmaker'], ['Groq · Tavily', 'Research Assistant'], ['FastAPI', 'Wibotmaker · OCR-WI'],
-        ['YOLOv11', 'Shelf Recognition'], ['OpenCV', 'OCR-WI · Shelves'], ['OCR', 'OCR-WI'], ['Scikit-learn', 'Recommender'], ['TensorFlow', 'Deep learning'], ['NumPy · Matplotlib', 'Modelling'] ] },
+        ['YOLOv11', 'Shelf Recognition'], ['OpenCV', 'OCR-WI · Shelves'], ['OCR', 'OCR-WI'], ['Scikit-learn', 'Recommender'], ['TensorFlow', 'Deep learning'], ['NumPy · Matplotlib', 'Modelling'], ['n8n', 'Automation'] ] },
       { key: 'da', blurb: 'From ingestion to the chart a stakeholder actually reads.', items: [
-        ['SQL', 'Warehouse · EkiClik'], ['Power BI', 'EkiClik · Sales Intelligence'], ['DuckDB · Parquet', 'Sales Intelligence'], ['Tableau', 'Reporting'], ['PostgreSQL · SQL Server', 'Warehouse'], ['Apache Airflow', 'EkiClik pipeline'], ['n8n', 'Automation'], ['Pandas · Plotly', 'Analysis'] ] },
+        ['SQL', 'Warehouse · EkiClik'], ['Power BI', 'EkiClik · Sales Intelligence'], ['DuckDB · Parquet', 'Sales Intelligence'], ['Tableau', 'Reporting'], ['PostgreSQL · SQL Server', 'Warehouse'], ['Apache Airflow', 'EkiClik pipeline'], ['Pandas · Plotly', 'Analysis'] ] },
     ];
 
     const FOUNDATIONS = ['Python', 'Git', 'GitHub', 'GitLab', 'Docker', 'GCP', 'MongoDB', 'Firebase', 'BeautifulSoup', 'REST APIs'];
@@ -629,7 +627,7 @@
         <span class="ico">${svg(ICON[s.key])}</span>
         <h3>${esc(meta.name)}</h3>
         <p>${esc(s.blurb)}</p>
-        <ul class="tool-list${s.items.length > 10 ? ' tool-list--2' : ''}">${s.items.map(([name, used]) => `<li><b>${esc(name)}</b><small>${esc(used)}</small></li>`).join('')}</ul>
+        <ul class="tool-list">${s.items.map(([name]) => `<li>${esc(name)}</li>`).join('')}</ul>
       </div>`;
     }).join('');
     document.getElementById('foundations').innerHTML = FOUNDATIONS.map(f => `<li>${esc(f)}</li>`).join('');
